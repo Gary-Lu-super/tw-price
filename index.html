@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>台灣民生物價</title>
+  <meta name="description" content="菜、蛋、魚、肉、油價的每日批發價與走勢，以及高麗菜的短期預測。批發價不是零售價。">
+  <!-- 請搜尋引擎不要收錄：這個網站公開但不宣傳。想被搜尋到的話，刪掉下面這一行。 -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="物價">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- 內容由 js/main.js 依網址後面的 #/… 畫進這個 main 裡 -->
+  <main id="app" class="page" data-boot>
+    <p class="muted">讀取中…</p>
+  </main>
+
+  <nav class="tabs" aria-label="主要分頁">
+    <a class="tab" data-tab="today" href="#/">行情</a>
+    <a class="tab" data-tab="forecast" href="#/forecast">預測</a>
+  </nav>
+
+  <noscript><p class="page">這個網頁需要開啟 JavaScript 才能顯示價格。</p></noscript>
+  <script>
+    // 保險：主程式（js/main.js 和它用到的檔案）沒有載入成功時，不要一直停在「讀取中」。
+    // 主程式一跑起來就會拿掉 <main> 的 data-boot，之後這段就不會再動畫面。
+    window.addEventListener('error', function (event) {
+      var app = document.getElementById('app');
+      if (!app || !app.hasAttribute('data-boot')) return;
+      var tag = event.target && event.target.tagName;
+      if (tag && tag !== 'SCRIPT') return;          // 圖示、樣式載入失敗不算
+      app.removeAttribute('data-boot');
+      app.innerHTML = location.protocol === 'file:'
+        ? '<p>這個網頁不能直接點兩下打開。</p>'
+          + '<p class="small">請在這個網頁所在的資料夾執行 python -m http.server 8766 --bind 127.0.0.1 ，'
+          + '再用瀏覽器打開 http://localhost:8766 。</p>'
+        : '<p>網頁沒有載入成功。先確認網路有通，再按重新整理。</p>'
+          + '<button class="button" type="button" onclick="location.reload()">重新整理</button>';
+    }, true);
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
