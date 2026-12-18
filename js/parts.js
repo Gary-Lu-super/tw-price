@@ -56,6 +56,7 @@ export const LICENSE_URL = 'https://data.gov.tw/license';
  */
 export const SOURCES = Object.freeze({
   veg: Object.freeze({ agency: '農業部', dataset: '農產品交易行情' }),
+  fruit: Object.freeze({ agency: '農業部', dataset: '農產品交易行情' }),
   fish: Object.freeze({ agency: '農業部', dataset: '漁產品交易行情' }),
   meat: Object.freeze({ agency: '農業部', dataset: '毛豬交易行情' }),
   egg: Object.freeze({ agency: '農業部', dataset: '家禽交易行情(白肉雞/雞蛋)' }),
